@@ -36,6 +36,53 @@ As a developer, you can use the stripe API to
  - Test integrations in a sandbox environment  
 and more
 ### Example: balance 
-You can use the balance request to find the amount available on a credit card
+#### Request: You can use the balance request to find the amount available on a credit card
  1. Use the GET operation
  2. Endpoint for this operation is **{{baseUrl}}/v1/balance**
+ 
+#### Response: returned in standard code
+1. Response code '200 OK'  
+```
+{
+    "object": "balance",
+    "available": [
+        {
+            "amount": 0,
+            "currency": "usd",
+            "source_types": {
+                "card": 0
+            }
+        }
+    ],
+    "livemode": false,
+    "pending": [
+        {
+            "amount": 0,
+            "currency": "usd",
+            "source_types": {
+                "card": 0
+            }
+        }
+    ]
+}
+```
+2. Response 'Code 400 Bad request'
+```{
+  "error": {
+    "code": "parameter_unknown",
+    "doc_url": "https://stripe.com/docs/error-codes/parameter-unknown",
+    "message": "Received unknown parameter: paraameter1",
+    "param": "paraameter1",
+    "request_log_url": "https://dashboard.stripe.com/test/logs/req_x8ZIU8Z4rRXURO?t=1742690038",
+    "type": "invalid_request_error"
+
+```
+#### Parameters 
+1. Authentication parameters: these parameters are required for authentication when making API requests
+ - Authorization (string): The API key used for authentication, typically passed as a Bearer token in the request header.
+ - api_key (string): The secret key obtained from the Stripe dashboard, used for authenticating API requests.
+2. Payment Intent Parameters: parameters used when creating a payment intent 
+- amount (integer, required): The amount to be charged in the smallest currency unit (e.g., cents for USD).
+- currency (string, required): The currency of the payment
+- source_types (string, optional): The payment source
+ 
