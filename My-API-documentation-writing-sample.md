@@ -35,3 +35,7 @@ As a developer, you can use the stripe API to
  - Create reports such as with revenue recognition
  - Test integrations in a sandbox environment  
 and more
+### Example: balance 
+You can use the balance request to find the amount available on a credit card
+ 1. Use the GET operation
+ 2. Endpoint for this operation is **{{baseUrl}}/v1/balance**
