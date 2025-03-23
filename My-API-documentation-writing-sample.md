@@ -1,6 +1,6 @@
 This is my technical writing portfolio
 
-# How to connect to Stripe API using Postman
+# How to connect to Stripe API
 ## What is Stripe?
 Stripe is an accessible platform that provides tools for businesses to accept payments, manage finances, and APIs for easily integrating payment processing onto a website.
 ## How to connect to the Stripe API
